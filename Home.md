@@ -6,7 +6,7 @@
 ES2015とは2015年に勧告されたJavaScript(ECMAScript)の新仕様。
 ※ECMAScriptとはEcma Internationalによって策定された、JavaScriptを基にして標準規格化されたスクリプト言語のこと。厳密な規格名として用いられることがる。
 
-これまでES3,ES4とナンバリングされていたが、ES6の策定中に年次で新しい仕様を公開する方針となったため、ES6はES2015の名称に変更された。今後はES2016と年号が付いた名称が続くことになる。
+これまでES3,ES4とナンバリングされていたが、ES6の策定中に年次で新しい仕様を公開する方針となったため、ES6はES2015の名称に変更された。今後はES2016,2017と年号が付いた名称が続くことになる。
 
 ### Babelとは
 ES2015の仕様が公開されても、各ブラウザが対応してくれないと意味がない。
@@ -20,7 +20,9 @@ Babelは単体でも利用することができるが、webpackと通じて使�
 ## ES2015の新機能
 
 ### アローファンクション
-consoleに出力するだけの関数
+関数を定義する時の省略記法
+※以下は全てconsoleに出力するだけの関数
+これまでの記法(関数定義式)
 ```javascript
 var warn = function(str){
  console.log(str);
@@ -34,4 +36,17 @@ var warn = (str) => {
  console.log(str);
 }
 ```
-
+↓
+引数のカッコを省略したパターン
+```javascript
+// 引数が一つのだけの場合にカッコを省略できる
+var warn = str => {
+  console.log(str);
+}
+```
+↓
+return文のみで書く、一番の省略型
+```javascript
+// console.logはreturnと同じような扱いのため（？）、この省略記法が可能
+var warn = str => console.log(str);
+```
