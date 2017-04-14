@@ -48,9 +48,13 @@ var warn = str => {
   console.log(str);
 }
 ```
+[JS Bin](https://jsbin.com/demoyuc/3/edit?html,js,output)
+
 ↓
 return文のみで書く、一番の省略型
 ```javascript
 // console.logはreturnと同じような扱いのため（？）この省略記法が可能
 var warn = str => console.log(str);
 ```
+[JS Bin](https://jsbin.com/rusehi/edit?html,js,console)
+
