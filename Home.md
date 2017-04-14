@@ -39,6 +39,7 @@ var warn = (str) => {
 }
 ```
 [JS Bin](https://jsbin.com/qufizig/edit?html,js,console)
+
 ↓
 引数のカッコを省略したパターン
 ```javascript
