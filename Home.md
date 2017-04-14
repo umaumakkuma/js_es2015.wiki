@@ -61,7 +61,7 @@ var warn = str => console.log(str);
 ### アローファンクション（注意点）
 thisの参照先が異なるので注意
 ↓これまでの仕様
-```javascrit
+```javascript
 $("body")on('click', function(){
   // thisを変数に代入
   var self = this;
