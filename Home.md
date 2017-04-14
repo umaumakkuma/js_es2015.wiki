@@ -20,8 +20,8 @@ Babelは単体でも利用することができるが、webpackと通じて使�
 ## ES2015の新機能
 
 ### アローファンクション
-関数を定義する時の省略記法
-※以下は全てconsoleに出力するだけの関数
+関数を定義する時の省略記法  
+※以下は全てconsoleに出力するだけの関数  
 これまでの記法(関数定義式)
 ```javascript
 var warn = function(str){
@@ -38,6 +38,7 @@ var warn = (str) => {
  console.log(str);
 }
 ```
+[JS Bin](https://jsbin.com/qufizig/edit?html,js,console)
 ↓
 引数のカッコを省略したパターン
 ```javascript
