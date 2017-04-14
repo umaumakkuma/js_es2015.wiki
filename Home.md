@@ -58,3 +58,17 @@ var warn = str => console.log(str);
 ```
 [JS Bin](https://jsbin.com/rusehi/edit?html,js,console)
 
+### アローファンクション（注意点）
+thisの参照先が異なるので注意
+↓これまでの仕様
+```javascrit
+$("body")on('click', function(){
+  // thisを変数に代入
+  var self = this;
+  setTimeout(function(){
+    // thisが上書きされているのでselfを使う
+    $(self).css("background","red");
+  },1000);
+});
+```
+[JS Bin](https://jsbin.com/yikumozuko/4/edit?html,js,console,output)
