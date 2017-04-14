@@ -29,6 +29,7 @@ var warn = function(str){
 }
 ```
 [JS Bin](https://jsbin.com/coreku/4/edit?html,js,console)
+
 ↓
 アローファンクション基本形
 ```javascript
