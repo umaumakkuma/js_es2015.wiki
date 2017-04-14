@@ -28,6 +28,7 @@ var warn = function(str){
  console.log(str);
 }
 ```
+[JS Bin](https://jsbin.com/coreku/4/edit?html,js,console)
 ↓
 アローファンクション基本形
 ```javascript
@@ -47,6 +48,6 @@ var warn = str => {
 ↓
 return文のみで書く、一番の省略型
 ```javascript
-// console.logはreturnと同じような扱いのため（？）、この省略記法が可能
+// console.logはreturnと同じような扱いのため（？）この省略記法が可能
 var warn = str => console.log(str);
 ```
