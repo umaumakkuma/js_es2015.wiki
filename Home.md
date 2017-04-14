@@ -1,4 +1,4 @@
-# ES2015について
+# ES2015 / Babel / webpack についてのまえがき
 
 ## ES2015とは
 ES2015とは2015年に勧告されたJavaScript(ECMAScript)の新仕様。
@@ -15,3 +15,20 @@ BabelはES2015で記述されたJSをES５に変換することができ、新�
 webpackとはJSファイルやCSS、画像などを管理し、生成するためのビルドツール。
 Babelは単体でも利用することができるが、webpackと通じて使うことで、より便利な機能の利用やnpmで管理されているライブラリを簡単に利用することができる。
 
+# ES2015の新機能
+
+## アローファンクション
+consoleに出力するだけの関数
+```
+var warn = function(str){
+ console.log(str);
+}
+```
+↓
+アローファンクション基本形
+```
+// functionが => となり、引数との順序が逆になる
+var warn = (str) => {
+ console.log(str);
+}
+```
