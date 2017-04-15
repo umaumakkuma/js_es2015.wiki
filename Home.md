@@ -59,7 +59,7 @@ var warn = str => console.log(str);
 [JS Bin](https://jsbin.com/rusehi/edit?html,js,console)
 
 ### アローファンクション（注意点）
-thisの参照先が異なるので注意
+thisの参照先が異なるので注意  
 ↓これまでの仕様
 ```javascript
 $("body")on('click', function(){
@@ -72,3 +72,19 @@ $("body")on('click', function(){
 });
 ```
 [JS Bin](https://jsbin.com/yikumozuko/4/edit?html,js,console,output)
+
+↓アローファンクションはthisを上書きしない
+```javascript
+$("body").on('function', function(){
+  setTimeout(()=>{
+    // アローファンクションはthisを上書きしないのでそのまま使える
+    $(this).css("background","red");
+  },1000);
+});
+```
+[JS Bin](https://jsbin.com/kaxowav/4/edit?html,js,output)
+
+### const / letが使用可能に
+const / letはブロックスコープ  
+ブロックスコープとは波カッコの中だけで使える変数  
+波カッコを書くだけで使えるので、やりやすくなった。
