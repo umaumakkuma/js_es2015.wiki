@@ -19,6 +19,39 @@ Babelは単体でも利用することができるが、webpackと通じて使�
 
 ## ES2015の新機能
 
+### import / export
+一つのファイルに全てのコードを詰め込むのではなく機能ごとにファイルを切り出し、
+別ファイルとして管理し、関連性を持たせたコードの集合体（モジュール）として利用するという手法が可能
+
+* 名前空間を設定することでグローバル汚染（変数名の競合）を防ぐ
+* 関連のあるコードをまとめることで変更や拡張がし易い
+* モジュールを再利用することで、類似したコードの量産を防ぐ
+
+
+src/warn.js
+```javascript
+// 3つの関数を定義し、全てexport
+export default function(str){
+console.log(str);
+}
+export var foo1 = function(str){
+console.log(1,str);
+}
+export var foo2 = function(str){
+console.log(2,str);
+}
+```
+
+src/script.js
+```javascript
+// 別ファイルの読み込み 名前空間が作られるのでグローバルな変数にはならない
+// そのため、使用する場合は必ず読み込ませる ./を付けると同じ階層からファイルを探して読み込んでいる
+import warn,{foo1,foo2} from "./warn";
+warn("foo");  // foo (warn.jsのdefault関数の実行)
+foo1("foo1"); // 1 foo1
+foo2("foo2"); // 2 foo2
+```
+
 ### アローファンクション
 関数を定義する時の省略記法  
 ※以下は全てconsoleに出力するだけの関数  
