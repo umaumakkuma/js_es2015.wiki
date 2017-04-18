@@ -88,3 +88,44 @@ $("body").on('function', function(){
 const / letはブロックスコープ  
 ブロックスコープとは波カッコの中だけで使える変数  
 波カッコを書くだけで使えるので、やりやすくなった。
+
+```javascript
+// let
+{
+  let foo = "bar";
+  console.log(foo);
+}
+console.log(foo); // 出力されない
+
+// const
+const example = "hoge";
+example = "fuga";
+console.log(example); // 再代入ができないので hoge
+```
+[JS Bin](https://jsbin.com/kohaja/7/edit?html,js,console)
+
+### 引数の初期値
+関数の引数の初期値を設定ができるようになった
+
+```javascript
+const foo = (bar = 3) => {
+ console.log(bar);
+}
+foo(4); // console 4
+foo(); // console 3
+```
+[JS Bin](https://jsbin.com/hududa/1/edit?html,js,console)
+
+### スプレッド演算子
+可変長な引数を配列として取得できる。  
+三点リーダではなく、ドット3つ
+
+```javascript
+const bar = (...arg) => {
+  console.log(arg);
+  console.log(Array.isArray(arg));
+};
+bar(1,2,3,4); // console [1, 2, 3, 4] / isArrayはtrue
+```
+[JS Bin](https://jsbin.com/jesixog/edit?html,js,console)
+
