@@ -129,3 +129,75 @@ bar(1,2,3,4); // console [1, 2, 3, 4] / isArrayはtrue
 ```
 [JS Bin](https://jsbin.com/jesixog/edit?html,js,console)
 
+配列の追加も簡単
+
+```javascript
+const foo = [1,2,3];
+const bar = [...foo,4,5,6]; // 1, 2, 3, 4, 5, 6
+const bar2 = [4,5,...foo,6]; // 4, 5, 1, 2, 3, 6
+```
+[JS Bin](https://jsbin.com/ticulir/2/edit?html,js,console)
+
+### オブジェクト設定
+部分的な省略が可能に
+
+```javascript
+const foo = 0;
+const bar = txt => console.log(txt);
+  const baz = { foo:foo, bar:bar }; // 昔の書き方
+  const baz = { foo, bar }; // 自動的に値がnameになる
+console.log(baz["foo"]);
+baz.bar("xxx");
+```
+[JS Bin](https://jsbin.com/toluce/2/edit?html,js,console)
+
+### メソッド定義時
+functionが省略可能に
+
+```javascript
+const foo = {
+  bar function(){ // 昔の書き方
+  bar(){ // function省略が可能
+ console.log("xxx");
+ }
+}
+foo.bar();
+```
+[JS Bin](https://jsbin.com/pobive/2/edit?html,js,console)
+
+### プロパティ名
+プロパティ名に変数が使用可能になった
+
+```javascript
+const foo = "foo";
+const bar = {
+  // このfooは変数なので、昔は使えなかったよね
+ [foo + "01"]:"ok"
+};
+console.log(bar.foo01);
+```
+[JS Bin](https://jsbin.com/sozemon/4/edit?html,js,console)
+
+### テンプレート文字列
+変数生成時に`(バッククォート)で囲むことにより、テンプレート文字列の作成ができ、  
+改行や変数を利用することが可能に。PHPで言うヒアドキュメントと同等
+
+```javascript
+const foo = "foo";
+const bar = `テンプレート文字列には
+改行や変数${foo}を利用することができます`;
+console.log(bar);
+```
+[JS Bin](https://jsbin.com/wapetuf/edit?html,js,console)
+
+### 引数のケツカンマがOKに
+連続した引数の最後ではカンマを付けないのが通例だったが、付けてもOKになった。
+
+```javascript
+function(
+  aaa,
+  bbb,
+  ccc, // ここのカンマがOKになった
+);
+```
+[JS Bin](https://jsbin.com/yeheyaz/2/edit?html,js,console)
