@@ -51,11 +51,13 @@ warn("foo");  // foo (warn.jsのdefault関数の実行)
 foo1("foo1"); // 1 foo1
 foo2("foo2"); // 2 foo2
 ```
+[JS Bin（動作不可）](https://jsbin.com/paqarot/edit?html,js)
 
 ### アローファンクション
 関数を定義する時の省略記法  
-※以下は全てconsoleに出力するだけの関数  
-これまでの記法(関数定義式)
+※以下は全てconsoleに出力するだけの関数
+
+↓これまでの記法(関数定義式)
 ```javascript
 var warn = function(str){
  console.log(str);
@@ -63,8 +65,7 @@ var warn = function(str){
 ```
 [JS Bin](https://jsbin.com/coreku/4/edit?html,js,console)
 
-↓
-アローファンクション基本形
+↓アローファンクション基本形
 ```javascript
 // functionが => となり、引数との順序が逆になる
 var warn = (str) => {
@@ -73,8 +74,7 @@ var warn = (str) => {
 ```
 [JS Bin](https://jsbin.com/qufizig/edit?html,js,console)
 
-↓
-引数のカッコを省略したパターン
+↓引数のカッコを省略したパターン
 ```javascript
 // 引数が一つのだけの場合にカッコを省略できる
 var warn = str => {
@@ -83,16 +83,16 @@ var warn = str => {
 ```
 [JS Bin](https://jsbin.com/demoyuc/3/edit?html,js,output)
 
-↓
-return文のみで書く、一番の省略型
+↓return文のみで書く、一番の省略型
 ```javascript
-// console.logはreturnと同じような扱いのため（？）この省略記法が可能
+// console.logはreturnと同等の扱いのため、この省略記法が可能
 var warn = str => console.log(str);
 ```
 [JS Bin](https://jsbin.com/rusehi/edit?html,js,console)
 
 ### アローファンクション（注意点）
-thisの参照先が異なるので注意  
+thisの参照先が異なるので注意
+
 ↓これまでの仕様
 ```javascript
 $("body")on('click', function(){
@@ -117,7 +117,7 @@ $("body").on('function', function(){
 ```
 [JS Bin](https://jsbin.com/kaxowav/4/edit?html,js,output)
 
-### const / letが使用可能に
+### const / let
 const / letはブロックスコープ  
 ブロックスコープとは波カッコの中だけで使える変数  
 波カッコを書くだけで使えるので、やりやすくなった。
@@ -177,10 +177,10 @@ const bar2 = [4,5,...foo,6]; // 4, 5, 1, 2, 3, 6
 ```javascript
 const foo = 0;
 const bar = txt => console.log(txt);
-  const baz = { foo:foo, bar:bar }; // 昔の書き方
-  const baz = { foo, bar }; // 自動的に値がnameになる
-console.log(baz["foo"]);
-baz.bar("xxx");
+// const baz = { foo:foo, bar:bar }; // 昔の書き方
+const baz = { foo, bar }; // 自動的に値がnameになる
+console.log(baz["foo"]); // 0
+baz.bar("xxx"); // xxx
 ```
 [JS Bin](https://jsbin.com/toluce/2/edit?html,js,console)
 
@@ -189,12 +189,14 @@ functionが省略可能に
 
 ```javascript
 const foo = {
-  bar function(){ // 昔の書き方
-  bar(){ // function省略が可能
- console.log("xxx");
- }
+//   bar function() { // 昔の書き方
+//     console.log("xxx");
+//   }
+  bar() { // function省略が可能
+    console.log("xxx");
+  }
 }
-foo.bar();
+foo.bar(); // xxx
 ```
 [JS Bin](https://jsbin.com/pobive/2/edit?html,js,console)
 
@@ -207,7 +209,7 @@ const bar = {
   // このfooは変数なので、昔は使えなかったよね
  [foo + "01"]:"ok"
 };
-console.log(bar.foo01);
+console.log(bar.foo01); // ok
 ```
 [JS Bin](https://jsbin.com/sozemon/4/edit?html,js,console)
 
