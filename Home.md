@@ -4,7 +4,7 @@
 
 ### ES2015とは
 ES2015とは2015年に勧告されたJavaScript(ECMAScript)の新仕様。
-※ECMAScriptとはEcma Internationalによって策定された、JavaScriptを基にして標準規格化されたスクリプト言語のこと。厳密な規格名として用いられることがる。
+※ECMAScriptとはEcma Internationalによって策定された、JavaScriptを基にして標準規格化されたスクリプト言語のこと。厳密な規格名として用いられることがある。
 
 これまでES3,ES4とナンバリングされていたが、ES6の策定中に年次で新しい仕様を公開する方針となったため、ES6はES2015の名称に変更された。今後はES2016,2017と年号が付いた名称が続くことになる。
 
